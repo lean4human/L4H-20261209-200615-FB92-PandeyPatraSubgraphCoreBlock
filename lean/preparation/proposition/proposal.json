@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple connected undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex $v\\in V(G)$, let $f_G(v)$ count the connected subgraphs of $G$ containing $v$.",
+      "id": "subgraph-number",
+      "lean_fragment": "Nat.card {H : G.Subgraph // H.Connected ∧ ({v} : Set V) ⊆ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_c(G)=\\{v\\in V(G)\\mid f_G(v)\\ge f_G(w)\\text{ for every }w\\in V(G)\\}.",
+      "id": "subgraph-core",
+      "lean_fragment": "{v | ∀ w, PandeyPatraSubgraphCore.subgraphNumber G w ≤\n    PandeyPatraSubgraphCore.subgraphNumber G v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a subgraph without cut vertices, after deleting any vertex, every pair of remaining vertices is joined by a path, vacuously so if none remain.",
+      "id": "no-cut",
+      "lean_fragment": "H.Connected ∧ ∀ z : V, (H.induce (H.verts ∩ ({z}ᶜ : Set V))).Preconnected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A block is an inclusion-maximal connected subgraph without cut vertices.",
+      "id": "block-maximality",
+      "lean_fragment": "Maximal PandeyPatraSubgraphCore.NoCut H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a block $B$ of $G$ satisfying $S_c(G)\\subseteq V(B)$.",
+      "id": "whole-core-containment",
+      "lean_fragment": "∃ B : G.Subgraph, PandeyPatraSubgraphCore.NativeBlock B ∧\n      PandeyPatraSubgraphCore.subgraphCore G ⊆ B.verts",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses containment of the entire set of maximizers of the subgraph number in one maximal connected subgraph without a cut vertex.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra posed Conjecture 3.25 in 2021. The formal proof is credited to TrureTuring at the cited fixed declaration.",
+      "motivation": "The conjecture asks how a graph centrality defined by counts of connected subgraphs interacts with the decomposition into blocks.",
+      "statement": "Let $G$ be a finite simple connected undirected graph. For a vertex $v\\in V(G)$, let $f_G(v)$ count the connected subgraphs of $G$ containing $v$. The subgraph core is\n$$\nS_c(G)=\\{v\\in V(G)\\mid f_G(v)\\ge f_G(w)\\text{ for every }w\\in V(G)\\}.\n$$\nProve that there exists a block $B$ of $G$ satisfying $S_c(G)\\subseteq V(B)$.",
+      "title": "Pandey–Patra subgraph core conjecture (Conjecture 3.25)"
+    },
+    "zh": {
+      "contribution": "形式化命题要求全部子图数最大点同处于一个按子图包含关系极大的无割点连通子图。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 于 2021 年提出猜想 3.25。已有形式证明归于所引固定声明的 TrureTuring 团队。",
+      "motivation": "猜想考察以连通子图计数定义的中心性与图的块分解之间的关系。",
+      "statement": "设 $G$ 为有限简单连通无向图。对顶点 $v\\in V(G)$，记 $f_G(v)$ 为 $G$ 中包含 $v$ 的连通子图数。定义子图核心为\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(v)\\ge f_G(w)\\}\n$$\n证明存在 $G$ 的一个块 $B$，使得 $S_c(G)\\subseteq V(B)$。",
+      "title": "Pandey–Patra 子图核心猜想（猜想 3.25）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200615-FB92-PandeyPatraSubgraphCoreBlock",
+  "review_scope": {
+    "boundary_cases": "A singleton contributes to the count and can be a block. A bridge can be a block, and empty deletion is preconnected because it contains no vertex pair.",
+    "correspondence": {
+      "conclusion": "The target requires a single block of G whose vertex set contains the complete set of subgraph count maximizers.",
+      "correspondence": "The README gives the count, the universal maximum test and the single-block inclusion. The frozen Lean target implements all three using actual subgraphs of G.",
+      "definitions": "Definition 3.23 gives the count of connected subgraphs containing a vertex and the set of all count maximizers. The block definition uses maximal connected subgraphs satisfying the deletion condition.",
+      "hypotheses": "Finite V and G.Connected reproduce the domain of finite simple connected undirected graphs carried by SimpleGraph V.",
+      "reviewer": "site-review-uEfLQWxoAjHlk_rQwZCCL0VZbcmewQhSFD_bRMYW418",
+      "scope": "The registration covers the full Conjecture 3.25, with all finite orders and all maximizing vertices. Questions 3.27 and 3.28 are separate requests about transitivity and realization.",
+      "source_statement": "Conjecture 3.25 in §3.2 p. 9 asks whether the subgraph core of each graph is contained in a block, with the graph and block conventions in §1 p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib. The separately cited proof uses the pinned TrureTuring result and its native counting and block definitions.",
+    "domains": "V ranges over finite vertex types in Type. The ambient graph is simple undirected and connected. The counted objects and witness blocks are subgraphs of that same graph.",
+    "nonvacuity": "The one-vertex graph satisfies the antecedent and has a unique maximizer. In every finite connected graph the set of vertex counts has an attained maximum.",
+    "preparer": "site-publication-4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
+    "reviewer": "site-review-uEfLQWxoAjHlk_rQwZCCL0VZbcmewQhSFD_bRMYW418",
+    "source_sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7",
+    "target_digest": "289dff450e9d4f1118fdd80da2bb43af5177941cb8dc7792cc974b735680b73b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "§3.2, p. 9 (PDF p. 9), Conjecture 3.25: “The subgraph core of a graph G is contained in a block of G.” Definition 3.23 on p. 9 defines the subgraph number and core. §1, p. 1 defines the graph domain, cut vertices and blocks.",
+    "path": "README.md",
+    "prior_credit": "Pandey and Patra posed Conjecture 3.25 in arXiv:2110.00738v1. TrureTuring records a formal proof of the full conjecture in D5.S3.Combinatorics.Graph.Eccentric.SubgraphCoreBlock.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
+    "sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7"
+  },
+  "source_digest": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7",
+  "sources": {
+    "README.md": {
+      "sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count actual connected subgraphs containing v, with their vertex and edge sets. -/\nnoncomputable def PandeyPatraSubgraphCore.subgraphNumber {V : Type}\n    (G : SimpleGraph V) (v : V) : ℕ :=\n  Nat.card {H : G.Subgraph // H.Connected ∧ ({v} : Set V) ⊆ H.verts}\n\n/-- The full set of vertices attaining the maximum subgraph number. -/\ndef PandeyPatraSubgraphCore.subgraphCore {V : Type} (G : SimpleGraph V) : Set V :=\n  {v | ∀ w, PandeyPatraSubgraphCore.subgraphNumber G w ≤\n    PandeyPatraSubgraphCore.subgraphNumber G v}\n\n/-- Connected, with no vertex whose deletion disconnects the remaining vertices. -/\ndef PandeyPatraSubgraphCore.NoCut {V : Type} {G : SimpleGraph V}\n    (H : G.Subgraph) : Prop :=\n  H.Connected ∧ ∀ z : V, (H.induce (H.verts ∩ ({z}ᶜ : Set V))).Preconnected\n\n/-- A block is maximal under inclusion among connected subgraphs without cut vertices. -/\ndef PandeyPatraSubgraphCore.NativeBlock {V : Type} {G : SimpleGraph V}\n    (H : G.Subgraph) : Prop :=\n  Maximal PandeyPatraSubgraphCore.NoCut H\n\n/-- Pandey–Patra, Conjecture 3.25. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    ∃ B : G.Subgraph, PandeyPatraSubgraphCore.NativeBlock B ∧\n      PandeyPatraSubgraphCore.subgraphCore G ⊆ B.verts\n",
+    "state": "preparing",
+    "target_digest": "289dff450e9d4f1118fdd80da2bb43af5177941cb8dc7792cc974b735680b73b"
+  },
+  "target_id": "proposition"
+}
