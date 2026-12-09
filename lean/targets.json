@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200615-FB92-PandeyPatraSubgraphCoreBlock",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected undirected graph. For a vertex $v\\in V(G)$, let $f_G(v)$ count the connected subgraphs of $G$ containing $v$. The subgraph core is\n$$\nS_c(G)=\\{v\\in V(G)\\mid f_G(v)\\ge f_G(w)\\text{ for every }w\\in V(G)\\}.\n$$\nProve that there exists a block $B$ of $G$ satisfying $S_c(G)\\subseteq V(B)$.",
+          "title": "Pandey–Patra subgraph core conjecture (Conjecture 3.25)",
+          "value": "This conjecture extends the block-containment property of classical graph centers to centrality measured by the number of connected subgraphs. It constrains the position of all maximizing vertices simultaneously."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单连通无向图。对顶点 $v\\in V(G)$，记 $f_G(v)$ 为 $G$ 中包含 $v$ 的连通子图数。定义子图核心为\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(v)\\ge f_G(w)\\}\n$$\n证明存在 $G$ 的一个块 $B$，使得 $S_c(G)\\subseteq V(B)$。",
+          "title": "Pandey–Patra 子图核心猜想（猜想 3.25）",
+          "value": "该猜想将经典图中心的块包含性质推广至以连通子图数衡量的中心性，同时约束全部达到最大值的顶点的位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "§3.2, p. 9 (PDF p. 9), Conjecture 3.25: “The subgraph core of a graph G is contained in a block of G.” Definition 3.23 on p. 9 defines the subgraph number and core. §1, p. 1 defines the graph domain, cut vertices and blocks.",
+        "path": "README.md",
+        "prior_credit": "Pandey and Patra posed Conjecture 3.25 in arXiv:2110.00738v1. TrureTuring records a formal proof of the full conjecture in D5.S3.Combinatorics.Graph.Eccentric.SubgraphCoreBlock.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
+        "sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7"
+      },
+      "state": "preparing",
+      "target_digest": "289dff450e9d4f1118fdd80da2bb43af5177941cb8dc7792cc974b735680b73b"
+    }
+  }
 }
