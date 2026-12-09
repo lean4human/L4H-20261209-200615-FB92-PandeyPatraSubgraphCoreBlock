@@ -24,6 +24,30 @@
           "value": "该猜想将经典图中心的块包含性质推广至以连通子图数衡量的中心性，同时约束全部达到最大值的顶点的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton contributes to the count and can be a block. A bridge can be a block, and empty deletion is preconnected because it contains no vertex pair.",
+        "correspondence": {
+          "conclusion": "The target requires a single block of G whose vertex set contains the complete set of subgraph count maximizers.",
+          "correspondence": "The README gives the count, the universal maximum test and the single-block inclusion. The frozen Lean target implements all three using actual subgraphs of G.",
+          "definitions": "Definition 3.23 gives the count of connected subgraphs containing a vertex and the set of all count maximizers. The block definition uses maximal connected subgraphs satisfying the deletion condition.",
+          "hypotheses": "Finite V and G.Connected reproduce the domain of finite simple connected undirected graphs carried by SimpleGraph V.",
+          "reviewer": "site-review-uEfLQWxoAjHlk_rQwZCCL0VZbcmewQhSFD_bRMYW418",
+          "scope": "The registration covers the full Conjecture 3.25, with all finite orders and all maximizing vertices. Questions 3.27 and 3.28 are separate requests about transitivity and realization.",
+          "source_statement": "Conjecture 3.25 in §3.2 p. 9 asks whether the subgraph core of each graph is contained in a block, with the graph and block conventions in §1 p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib. The separately cited proof uses the pinned TrureTuring result and its native counting and block definitions.",
+        "domains": "V ranges over finite vertex types in Type. The ambient graph is simple undirected and connected. The counted objects and witness blocks are subgraphs of that same graph.",
+        "evidence": {
+          "audit_sha256": "40c8e7e335cbe3462fa16eb4b55349519ee88574b60f7945ac260d594f12d9eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8235d26d70fee207c6ed3d143890387bd8aa0ce72a7930a38d01f94351f2c04b"
+        },
+        "nonvacuity": "The one-vertex graph satisfies the antecedent and has a unique maximizer. In every finite connected graph the set of vertex counts has an attained maximum.",
+        "preparer": "site-publication-4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
+        "reviewer": "site-review-uEfLQWxoAjHlk_rQwZCCL0VZbcmewQhSFD_bRMYW418",
+        "source_sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7",
+        "target_digest": "289dff450e9d4f1118fdd80da2bb43af5177941cb8dc7792cc974b735680b73b"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "4caaeeb9a5b47fe12ccf60f9bbf24ce4fcd049c6",
         "sha256": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "289dff450e9d4f1118fdd80da2bb43af5177941cb8dc7792cc974b735680b73b"
     }
   }
