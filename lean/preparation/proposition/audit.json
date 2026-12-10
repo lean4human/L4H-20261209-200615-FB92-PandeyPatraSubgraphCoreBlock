@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton and the two-vertex connected graph qualify. The empty vertex type cannot satisfy G.Connected.",
+      "clause": "graph-domain",
+      "conclusion": "For each graph satisfying this antecedent, the target asks for a block of that same graph containing the whole core.",
+      "definitions": "SimpleGraph has a symmetric irreflexive adjacency relation, which makes the graphs undirected and simple.",
+      "dependencies": "The graph domain uses the finite typeclass and the Mathlib SimpleGraph and Connected predicates.",
+      "hypotheses": "Finite V gives finitely many vertices. G.Connected supplies paths between each pair and gives a nonempty vertex type.",
+      "nonvacuity": "A graph on a singleton vertex type with no edges satisfies G.Connected by the length-zero walk.",
+      "quantifiers": "The target ranges over every vertex type V in Type, every finite instance and every simple graph on V.",
+      "scope_and_credit": "The graph conventions come from Pandey and Patra, arXiv:2110.00738v1 §1, printed and PDF p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgraph consisting of v alone contributes one. Two spanning subgraphs of a triangle with different edge sets contribute separately if connected.",
+      "clause": "subgraph-number",
+      "conclusion": "This natural number gives exactly the value f_G(v) used in the pairwise maximizer test.",
+      "definitions": "G.Subgraph records its vertices and adjacency. The subtype cardinality therefore counts choices of both vertex and edge sets.",
+      "dependencies": "Nat.card counts the connected subgraph subtype. The finite ambient vertex type guarantees its finiteness.",
+      "hypotheses": "The counted object H must be connected and include v. Finite V bounds the choices of vertices and edges.",
+      "nonvacuity": "For every vertex v the singleton subgraph is connected and contains v, so the counted subtype has at least one inhabitant.",
+      "quantifiers": "For each vertex v the card counts each subgraph H of G satisfying the connectivity and singleton inclusion conditions.",
+      "scope_and_credit": "Definition 3.23 specifies the count. Theorem 3.26 explicitly carries both V(H) and E(H) through its subgraph bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique vertex of K1 is in the core. Both endpoints of K2 have count two and belong to the core.",
+      "clause": "subgraph-core",
+      "conclusion": "The inequality f_G(w) ≤ f_G(v) defines membership exactly when v reaches the maximum. Every tie is included.",
+      "definitions": "subgraphCore is the set comprehension whose membership test compares subgraphNumber at v against the value at every w.",
+      "dependencies": "This set uses the preceding subgraphNumber and the ordinary order on natural numbers.",
+      "hypotheses": "The values compared are natural numbers computed for G by the same connected-subgraph count at both vertices.",
+      "nonvacuity": "G.Connected gives a vertex, and the finite nonempty set of count values has an attained maximum.",
+      "quantifiers": "For each candidate v in the ambient vertex type, the comparison ranges over all vertices w in that same type.",
+      "scope_and_credit": "Pandey and Patra define the full maximizing set in Definition 3.23. Its block containment is the subject of Conjecture 3.25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the sole vertex of K1 leaves no vertex pairs. Deleting an endpoint of K2 leaves a preconnected singleton.",
+      "clause": "no-cut",
+      "conclusion": "The predicate expresses that deleting any vertex of the connected subgraph fails to separate any two surviving vertices.",
+      "definitions": "H.induce on H.verts intersected with the complement of {z} deletes z from H and retains H edges between surviving vertices.",
+      "dependencies": "The deletion condition uses the Mathlib subgraph induce operation, set intersection and complement, and Preconnected.",
+      "hypotheses": "H.Connected is required before deletion. After deletion Preconnected requires reachability for every surviving vertex pair.",
+      "nonvacuity": "A singleton or any one-edge subgraph satisfies this predicate, while the three-vertex path fails it at the middle vertex.",
+      "quantifiers": "The test checks every ambient vertex z. For z outside H the deletion retains H, so the extra tests follow from H.Connected.",
+      "scope_and_credit": "The paper gives the cut-vertex and two-connected graph conventions in §1. Its small tree cases motivate the empty-deletion convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole K1 is a block of itself. A bridge forms a block on its endpoints because a larger connected subgraph containing it has a cut vertex.",
+      "clause": "block-maximality",
+      "conclusion": "A qualifying H is a block when each no-cut subgraph of G that contains H coincides with H.",
+      "definitions": "NativeBlock combines the predicate NoCut with maximality in the inclusion order on actual subgraphs of G.",
+      "dependencies": "Mathlib Maximal is applied to the local NoCut predicate using the subgraph partial order.",
+      "hypotheses": "A qualifying H is connected and remains preconnected after each vertex deletion. Proper enlargements must meet the same test.",
+      "nonvacuity": "Any singleton subgraph is a no-cut candidate in a nonempty graph. Finiteness guarantees maximal elements above candidate subgraphs.",
+      "quantifiers": "Maximal tests each larger subgraph of the same ambient graph that also satisfies the no-cut condition.",
+      "scope_and_credit": "This is the maximal two-connected subgraph of §1, with the paper’s no-cut convention applied to connected subgraphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single vertex or a bridge edge can be the block witness in the small graph cases. The finite order is unrestricted.",
+      "clause": "whole-core-containment",
+      "conclusion": "The inclusion is directed from subgraphCore G to B.verts. The proposition asserts the conjecture in the positive direction.",
+      "definitions": "The witness is a NativeBlock and B.verts is its vertex set. The left-hand set is the set of all maximizers.",
+      "dependencies": "The frozen inclusion uses the local subgraphCore and NativeBlock definitions, with Mathlib as the target’s sole import.",
+      "hypotheses": "The only ambient hypotheses are finiteness and connectedness of a simple graph. The witness itself must satisfy NativeBlock.",
+      "nonvacuity": "The core of a finite connected graph is nonempty. For K2 the two maximizing vertices must both lie in the witness block.",
+      "quantifiers": "For every qualifying G there exists one B in G.Subgraph, and the same B is used for all vertices of the core.",
+      "scope_and_credit": "This is Conjecture 3.25 as posed by Pandey and Patra. The separate TrureTuring result proves the same direction at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8235d26d70fee207c6ed3d143890387bd8aa0ce72a7930a38d01f94351f2c04b",
+  "repository": "lean4human/L4H-20261209-200615-FB92-PandeyPatraSubgraphCoreBlock",
+  "reviewer_operation": "site-review-uEfLQWxoAjHlk_rQwZCCL0VZbcmewQhSFD_bRMYW418",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the graph domain and cut vertex conventions of §1, both parts of Definition 3.23, and the full conclusion of Conjecture 3.25. The counted objects retain their edges, every maximizing vertex belongs to the core, and a single maximal connected no-cut block must contain the entire core. Theorem 3.26 establishes core equality with the vertex set for vertex-transitive graphs. The §4 containment bullet supplies no proof of Conjecture 3.25. The other centrality questions in this version make separate requests.",
+  "source_digest": "7beae83d0309842979bd615155611316035383b53467de5bc945bd5aed0ae5f7",
+  "target_id": "proposition"
+}
